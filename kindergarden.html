@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G_n 様 幼稚園ホームページ制作ご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-light: #f0f7f2;
+    --green-mid: #7aad8c;
+    --green-deep: #3d7a56;
+    --green-dark: #1e4730;
+    --warm-white: #faf9f6;
+    --warm-gray: #f2efe8;
+    --text-dark: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --text-light: #7a7a7a;
+    --accent: #b5835a;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  /* ===== LAYOUT ===== */
+  .page-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ===== LEFT SIDEBAR ===== */
+  .header-sidebar {
+    background: var(--green-dark);
+    color: white;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--green-mid);
+    border: 1px solid var(--green-mid);
+    padding: 4px 10px;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    color: #fff;
+  }
+
+  .hero-subtitle {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-note {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+
+  .divider {
+    width: 32px;
+    height: 1px;
+    background: var(--green-mid);
+    margin-bottom: 2rem;
+  }
+
+  .header-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .header-nav a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-nav a::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 1px;
+    background: var(--green-mid);
+    flex-shrink: 0;
+    transition: width 0.2s;
+  }
+
+  .header-nav a:hover {
+    color: white;
+  }
+
+  .header-nav a:hover::before {
+    width: 24px;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 2rem;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .content-main {
+    padding: 4rem 3rem;
+    max-width: 760px;
+  }
+
+  /* ===== CONCEPT HERO ===== */
+  .concept-hero {
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .concept-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--green-deep);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .concept-headline {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 2rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .concept-body {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.9;
+    max-width: 560px;
+  }
+
+  /* ===== PROPOSAL CARDS ===== */
+  .proposal-card {
+    margin-bottom: 3.5rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proposal-card:last-of-type {
+    border-bottom: none;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.8rem;
+  }
+
+  .section-num {
+    width: 28px;
+    height: 28px;
+    background: var(--green-deep);
+    color: white;
+    font-size: 0.72rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: 1.15rem;
+    color: var(--text-dark);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== TARGET ===== */
+  .target-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .target-item {
+    background: var(--green-light);
+    padding: 1.2rem;
+    border-left: 3px solid var(--green-deep);
+  }
+
+  .target-item h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--green-deep);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .target-item p {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  .design-concept-box {
+    background: var(--warm-gray);
+    padding: 1.5rem;
+    border-left: 3px solid var(--accent);
+    margin-top: 1.5rem;
+  }
+
+  .design-concept-box .label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+
+  .design-concept-box p {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+  }
+
+  /* ===== STRUCTURE ===== */
+  .structure-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .structure-list li {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    position: relative;
+  }
+
+  .struct-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 48px;
+    flex-shrink: 0;
+  }
+
+  .struct-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green-mid);
+    margin-top: 18px;
+    flex-shrink: 0;
+  }
+
+  .struct-connector {
+    width: 1px;
+    flex: 1;
+    background: rgba(122,173,140,0.3);
+    margin: 2px 0;
+  }
+
+  .structure-list li:last-child .struct-connector {
+    display: none;
+  }
+
+  .struct-content {
+    flex: 1;
+    padding: 0.9rem 0 0.9rem 0.5rem;
+  }
+
+  .struct-content h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+  }
+
+  .struct-content p {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  .struct-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    background: var(--green-light);
+    color: var(--green-deep);
+    padding: 2px 8px;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== FLOW ===== */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .flow-item {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 1.2rem;
+    position: relative;
+  }
+
+  .flow-item::after {
+    content: '→';
+    position: absolute;
+    right: -0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--green-mid);
+    z-index: 1;
+  }
+
+  .flow-item:nth-child(3)::after,
+  .flow-item:last-child::after {
+    display: none;
+  }
+
+  .flow-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--green-mid);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .flow-item h4 {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .flow-item p {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ===== SCHEDULE ===== */
+  .schedule-timeline {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-item {
+    flex: 1;
+    position: relative;
+  }
+
+  .timeline-bar {
+    height: 6px;
+    background: var(--warm-gray);
+    margin-bottom: 0.8rem;
+  }
+
+  .timeline-bar.filled {
+    background: var(--green-mid);
+  }
+
+  .timeline-bar.accent {
+    background: var(--accent);
+  }
+
+  .timeline-label {
+    font-size: 0.68rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .timeline-label strong {
+    display: block;
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .schedule-note {
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    background: var(--green-light);
+    padding: 1rem 1.2rem;
+    border-left: 3px solid var(--green-mid);
+  }
+
+  /* ===== CTA ===== */
+  .cta-card {
+    background: var(--green-dark);
+    color: white;
+    padding: 2.5rem 3rem;
+    border-bottom: none !important;
+  }
+
+  .cta-message {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0.8rem;
+  }
+
+  .cta-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .portfolio-link-box {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .portfolio-link-box span {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--green-mid);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .portfolio-link-box a {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    transition: color 0.2s;
+  }
+
+  .portfolio-link-box a:hover {
+    color: white;
+  }
+
+  /* ===== FOOTER ===== */
+  .proposal-footer {
+    padding: 2rem 0 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .footer-note {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 0.8rem;
+  }
+
+  .copyright {
+    font-size: 0.72rem;
+    color: #bbb;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .page-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .header-sidebar {
+      position: static;
+      height: auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .header-nav { display: none; }
+
+    .content-main {
+      padding: 2.5rem 1.5rem;
+    }
+
+    .target-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .flow-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .flow-item::after { display: none; }
+
+    .cta-card {
+      padding: 2rem 1.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-layout">
+
+  <!-- LEFT SIDEBAR -->
+  <header class="header-sidebar">
+    <div class="badge">PROPOSAL</div>
+    <h1 class="hero-title">幼稚園ホームページ<br>制作ご提案</h1>
+    <p class="hero-subtitle">ご応募させていただいた件について、<br>構成のイメージをまとめてみました。<br>もしよろしければ参考にしていただけますと幸いです。</p>
+    <p class="hero-note">This page is a site structure proposal.</p>
+    <div class="divider"></div>
+    <nav class="header-nav">
+      <ul>
+        <li><a href="#concept">コンセプト</a></li>
+        <li><a href="#target">想定ターゲット・デザイン</a></li>
+        <li><a href="#structure">サイト構成案</a></li>
+        <li><a href="#flow">制作の進め方</a></li>
+        <li><a href="#schedule">スケジュール</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <p>LP Studio Nova</p>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="content-main">
+
+    <!-- コンセプト -->
+    <section id="concept" class="concept-hero">
+      <p class="concept-label">Concept</p>
+      <h2 class="concept-headline">
+        「ここに通わせたい」と<br>感じてもらえるサイトへ。
+      </h2>
+      <p class="concept-body">
+        幼稚園のホームページは、保護者の方が「安心して我が子を預けられるか」を無意識に判断する場所です。可愛らしいイラストに頼らず、リアルな写真と余白を活かした清潔感のあるデザインで、園の空気感や先生たちの姿勢を伝えることが大切だと考えています。参考サイト（kiyasuku.com）と同様に、写真が語る力を最大限に引き出す構成を意識して考えました。
+      </p>
+    </section>
+
+    <!-- ターゲット・デザインイメージ -->
+    <section id="target" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">1</div>
+        <h2>想定ターゲットとデザインイメージ</h2>
+      </div>
+
+      <div class="target-grid">
+        <div class="target-item">
+          <h4>PRIMARY TARGET</h4>
+          <p>入園先を検討している25〜40代の保護者（特に母親）。情報収集はスマートフォン中心。直感で「良い園かどうか」を判断する傾向がある。</p>
+        </div>
+        <div class="target-item">
+          <h4>SECONDARY TARGET</h4>
+          <p>職場復帰を検討しているワーキングマザー。延長保育や行事の様子などの実用的な情報も重視する層。</p>
+        </div>
+      </div>
+
+      <div class="design-concept-box">
+        <p class="label">DESIGN DIRECTION</p>
+        <p>
+          キーワードは「今っぽい清潔感」。イラストへの依存を避け、自然光の中で撮影された子どもたちの写真を大きく使うことで、言葉以上のメッセージを届けます。余白を十分に取りながら、緑系のカラーで「自然・のびのび・安心」のイメージを表現。フォントも「可愛い系」ではなく明朝・ゴシックの組み合わせで落ち着きを演出し、保護者の方が安心して読み進められるサイトを目指します。
+        </p>
+      </div>
+    </section>
+
+    <!-- サイト構成案 -->
+    <section id="structure" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">2</div>
+        <h2>サイト構成案</h2>
+      </div>
+
+      <ul class="structure-list">
+        <li>
+          <div class="struct-line">
+            <div class="struct-dot"></div>
+            <div class="struct-connector"></div>
+          </div>
+          <div class="struct-content">
+            <h4>トップページ（TOP）</h4>
+            <p>写真フルスクリーンのファーストビュー。園の雰囲気を一瞬で伝えるキャッチコピー。各ページへの導線を自然な流れで配置。</p>
+            <span class="struct-tag">FV・スライドショー・お知らせ・各ページ誘導</span>
+          </div>
+        </li>
+        <li>
+          <div class="struct-line">
+            <div class="struct-dot"></div>
+            <div class="struct-connector"></div>
+          </div>
+          <div class="struct-content">
+            <h4>園について（About）</h4>
+            <p>園長メッセージ・教育方針・沿革などを掲載。「なぜここに預けるべきか」の納得感を作るページ。</p>
+            <span class="struct-tag">園長メッセージ・教育理念・沿革</span>
+          </div>
+        </li>
+        <li>
+          <div class="struct-line">
+            <div class="struct-dot"></div>
+            <div class="struct-connector"></div>
+          </div>
+          <div class="struct-content">
+            <h4>一日の流れ / 年間行事</h4>
+            <p>具体的なスケジュールや行事の写真を通じて、預けたときの生活イメージを持ってもらうページ。</p>
+            <span class="struct-tag">タイムライン・行事カレンダー・写真ギャラリー</span>
+          </div>
+        </li>
+        <li>
+          <div class="struct-line">
+            <div class="struct-dot"></div>
+            <div class="struct-connector"></div>
+          </div>
+          <div class="struct-content">
+            <h4>クラス紹介</h4>
+            <p>年齢別クラスの特色・担任紹介など。「先生たちへの安心感」を伝えることでCVにつながる重要ページ。</p>
+            <span class="struct-tag">先生紹介・クラス方針・活動写真</span>
+          </div>
+        </li>
+        <li>
+          <div class="struct-line">
+            <div class="struct-dot"></div>
+            <div class="struct-connector"></div>
+          </div>
+          <div class="struct-content">
+            <h4>施設案内</h4>
+            <p>園庭・室内・給食室など施設の写真を通じて「ここなら安心」を視覚的に伝えるページ。</p>
+            <span class="struct-tag">写真ギャラリー・設備紹介</span>
+          </div>
+        </li>
+        <li>
+          <div class="struct-line">
+            <div class="struct-dot"></div>
+            <div class="struct-connector"></div>
+          </div>
+          <div class="struct-content">
+            <h4>入園案内</h4>
+            <p>募集要項・費用・よくある質問をわかりやすく整理。不安を取り除き、問い合わせへの一歩を後押しするページ。</p>
+            <span class="struct-tag">募集要項・費用・FAQ</span>
+          </div>
+        </li>
+        <li>
+          <div class="struct-line">
+            <div class="struct-dot"></div>
+            <div class="struct-connector"></div>
+          </div>
+          <div class="struct-content">
+            <h4>お知らせ（ブログ）</h4>
+            <p>更新頻度が高く、SEO・SNS流入にも貢献。WordPressのカスタム投稿タイプで管理しやすい形にします。</p>
+            <span class="struct-tag">WordPress投稿・カテゴリ管理</span>
+          </div>
+        </li>
+        <li>
+          <div class="struct-line">
+            <div class="struct-dot"></div>
+            <div class="struct-connector"></div>
+          </div>
+          <div class="struct-content">
+            <h4>お問い合わせフォーム</h4>
+            <p>見学予約・資料請求に対応したフォーム。入力ハードルを下げ、問い合わせ率を高める設計を意識します。</p>
+            <span class="struct-tag">Contact Form 7 or WPForms</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 制作の進め方 -->
+    <section id="flow" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">3</div>
+        <h2>制作の進め方</h2>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-item">
+          <p class="flow-num">STEP 01</p>
+          <h4>ヒアリング</h4>
+          <p>Zoomや電話で、園の想い・ターゲット・競合を確認します。</p>
+        </div>
+        <div class="flow-item">
+          <p class="flow-num">STEP 02</p>
+          <h4>構成設計</h4>
+          <p>提供いただくワイヤー・ラフ案をもとに最終構成を固めます。</p>
+        </div>
+        <div class="flow-item">
+          <p class="flow-num">STEP 03</p>
+          <h4>デザイン制作</h4>
+          <p>TOPページのデザイン案を提出し、方向性を確認します。</p>
+        </div>
+        <div class="flow-item">
+          <p class="flow-num">STEP 04</p>
+          <h4>コーディング</h4>
+          <p>HTML/CSS/JSでコーディング後、WordPressへ実装します。</p>
+        </div>
+        <div class="flow-item">
+          <p class="flow-num">STEP 05</p>
+          <h4>確認・修正</h4>
+          <p>テスト環境で動作確認後、修正対応を行います。</p>
+        </div>
+        <div class="flow-item">
+          <p class="flow-num">STEP 06</p>
+          <h4>移管・納品</h4>
+          <p>本番環境への移管作業まで対応し、納品完了です。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- スケジュール -->
+    <section id="schedule" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">4</div>
+        <h2>スケジュール感</h2>
+      </div>
+
+      <div class="schedule-timeline">
+        <div class="timeline-item">
+          <div class="timeline-bar filled"></div>
+          <div class="timeline-label">
+            <strong>4〜5月</strong>ヒアリング・構成確定・デザイン制作
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-bar filled"></div>
+          <div class="timeline-label">
+            <strong>6〜7月</strong>コーディング・WP実装・テスト
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-bar accent"></div>
+          <div class="timeline-label">
+            <strong>8月</strong>最終確認・修正・移管
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-bar" style="background: var(--green-dark);"></div>
+          <div class="timeline-label">
+            <strong>9月1日</strong>リニューアルオープン
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-note">
+        9月1日のリニューアルオープンに向けて、余裕を持ったスケジュールで進行できる想定です。素材（画像・テキスト）のご準備状況に合わせて、柔軟に調整いたします。
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-card">
+      <p class="cta-message">
+        もしご参考になれば、<br>うれしいです。
+      </p>
+      <p class="cta-sub">
+        ご検討中のところ失礼いたしました。ご興味があればお気軽にお声がけください。<br>
+        ざっくばらんにお話しできればと思っています。
+      </p>
+      <div class="portfolio-link-box">
+        <span>制作ポートフォリオ</span>
+        <a href="https://lp-studio-nova.github.io/lp-studio-nova-portfolio/" target="_blank" rel="noopener noreferrer">
+          lp-studio-nova.github.io/lp-studio-nova-portfolio/
+        </a>
+      </div>
+    </section>
+
+    <footer class="proposal-footer">
+      <p class="footer-note">
+        ※本ページはHP構成のご提案イメージです。<br>
+        実際のデザインやコンテンツはヒアリング結果をもとに最適化いたします。
+      </p>
+      <p class="copyright">&copy; LP Studio Nova</p>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
